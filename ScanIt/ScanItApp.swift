@@ -8,10 +8,13 @@
 import SwiftUI
 
 @main
-struct ScanItApp: App {
+struct NoteScannerApp: App {
+    @StateObject private var store = NoteStore()
+    
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environmentObject(store)
         }
     }
 }
