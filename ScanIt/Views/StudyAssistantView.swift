@@ -1,10 +1,3 @@
-//
-//  StudyAssistantView.swift
-//  ScanIt
-//
-//  Created by Prasad Chede on 14/09/25.
-//
-
 import SwiftUI
 import PDFKit
 
@@ -24,7 +17,7 @@ struct StudyAssistantView: View {
                 Button {
                     showImporter = true
                 } label: {
-                    Label("PDF Import Karein", systemImage: "doc.text")
+                    Label("Import Book PDF", systemImage: "doc.text")
                         .font(.headline)
                         .padding()
                         .frame(maxWidth: .infinity)
@@ -41,12 +34,12 @@ struct StudyAssistantView: View {
                         .padding()
                 }
 
-                // Sawal textfield
-                TextField("Apna sawal yahan likhein...", text: $question)
+                // question textfield
+                TextField("Ask assistant..", text: $question)
                     .textFieldStyle(RoundedBorderTextFieldStyle())
                     .padding(.horizontal)
                 
-                // Gemini Button
+                //  Button
                 Button {
                     Task {
                         isLoading = true
@@ -55,14 +48,14 @@ struct StudyAssistantView: View {
                     }
                 } label: {
                     if isLoading {
-                        ProgressView("Jawab mil raha hai...")
+                        ProgressView("Fetching the Answer..")
                             .progressViewStyle(CircularProgressViewStyle(tint: .white))
                             .padding()
                             .frame(maxWidth: .infinity)
                             .background(Color.blue)
                             .cornerRadius(10)
                     } else {
-                        Text("Gemini se poochein 🤖")
+                        Text("search")
                             .font(.headline)
                             .padding()
                             .frame(maxWidth: .infinity)
@@ -83,13 +76,13 @@ struct StudyAssistantView: View {
                 }
                 .padding()
             }
-            .navigationTitle("Pustak Doubt Assistant")
+            .navigationTitle("Book-Assistant")
             .padding()
             .fileImporter(isPresented: $showImporter, allowedContentTypes: [.pdf , .jpeg]) { result in
                 switch result {
                 case .success(let url):
                     guard url.startAccessingSecurityScopedResource() else {
-                        self.importMessage = "❌ PDF file ko access nahi kiya ja saka."
+                        self.importMessage = " PDF file can't be accessed"
                         return
                     }
                     defer { url.stopAccessingSecurityScopedResource() }
@@ -103,12 +96,13 @@ struct StudyAssistantView: View {
                             }
                         }
                         self.pdfText = text
-                        self.importMessage = "✅ PDF text nikaal liya gaya hai aur Gemini ke liye taiyar hai."
+                        self.importMessage = "✅ PDF uploaded"
                     } else {
-                        self.importMessage = "❌ PDF ko padhne mein samasya aayi."
+                        self.importMessage = " PDF reading error.."
+                            
                     }
                 case .failure(let error):
-                    self.importMessage = "❌ PDF import error: \(error.localizedDescription)"
+                    self.importMessage = " PDF import error: \(error.localizedDescription)"
                     print("PDF import error: \(error.localizedDescription)")
                 }
             }
@@ -168,7 +162,7 @@ struct StudyAssistantView: View {
                let text = parts.first?["text"] as? String {
                 return text
             }
-            return "⚠️ Koi jawab nahi mila."
+            return "⚠️ no answer.."
         } catch {
             return "❌ Error: \(error.localizedDescription)"
         }
